@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Untuk Lia dari Nawa</title>
+  <style>
+    :root{
+      --acc:#ffb6e6;--soft:#ffd6f0;--text:#fff;--muted:#ccc;
+      --card:rgba(0,0,0,.55);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;font:16px/1.6 'Segoe UI',sans-serif;
+      color:var(--text);
+      min-height:100vh;display:flex;align-items:center;justify-content:center;
+      background:#111;background-size:cover;background-position:center;background-attachment:fixed;
+    }
+    .overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(2px);z-index:0;}
+    .hearts{position:fixed;inset:0;pointer-events:none;z-index:1;}
+    .hearts span{position:absolute;bottom:-40px;font-size:18px;animation:rise var(--t) linear infinite;left:var(--x)}
+    @keyframes rise{to{transform:translateY(-110vh) translateX(var(--dx));opacity:0}}
+
+    .wrap{position:relative;z-index:2;max-width:720px;width:90%;padding:24px}
+    .card{background:var(--card);padding:28px;border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.5);text-align:center;animation:fadeIn 1s ease}
+    h1{font-size:2rem;margin-bottom:.5rem}
+    h2{font-size:1.4rem;color:var(--soft);margin-bottom:1rem}
+    p{margin:1rem 0;line-height:1.6}
+    .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:1.5rem}
+    button{padding:12px 18px;border:none;border-radius:12px;cursor:pointer;font-weight:bold;font-size:1rem;transition:.2s}
+    .primary{background:linear-gradient(90deg,#ffb6e6,#ffd6f0);color:#201022;box-shadow:0 0 15px rgba(255,182,230,.6)}
+    .secondary{background:#ffffff20;color:#fff}
+    button:hover{transform:translateY(-2px) scale(1.03)}
+    .screen{display:none}
+    .screen.active{display:block;animation:fadeIn 1s ease}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+  </style>
+</head>
+<body>
+  <div class="overlay"></div>
+  <div class="hearts" aria-hidden="true" id="hearts"></div>
+  <div class="wrap">
+    <main class="card">
+      <section class="screen active" id="s1">
+        <h1>Hai Lia ✨</h1>
+        <h2>Aku udah lama nyimpen sesuatu…</h2>
+        <p>Hari ini aku memberanikan diri buat ngomong jujur. Bukan hal mudah, tapi aku nggak mau terus simpan ini sendirian.</p>
+        <div class="btns"><button class="primary" onclick="go('s2')">Lanjut ➜</button></div>
+      </section>
+
+      <section class="screen" id="s2">
+        <h1>Perasaan aku…</h1>
+        <p>Setiap kali kita ngobrol, ada rasa nyaman yang nggak bisa aku jelasin. Kamu bikin hari-hariku lebih ringan, senyummu bisa bener-bener ngubah mood aku.</p>
+        <p>Aku sadar, semua ini bukan sekadar kagum. Aku bener-bener punya perasaan lebih buat kamu.</p>
+        <div class="btns"><button class="primary" onclick="go('s3')">Lanjut lagi</button><button class="secondary" onclick="go('s1')">Balik</button></div>
+      </section>
+
+      <section class="screen" id="s3">
+        <h1>💌 Pertanyaan untuk Lia</h1>
+        <p>Lia… maukah kamu jadi pacarku?</p>
+        <div class="btns"><button class="primary" onclick="go('s4')">Jawabanku…</button><button class="secondary" onclick="go('s2')">Kembali</button></div>
+      </section>
+
+      <section class="screen" id="s4">
+        <h1>Sekarang giliran kamu 😳</h1>
+        <div class="btns">
+          <button class="primary" onclick="celebrate(); go('s5')">Aku mau jadi pacar kamu ❤️</button>
+          <button class="secondary" onclick="go('s6')">Kita temenan dulu ya 😊</button>
+        </div>
+      </section>
+
+      <section class="screen" id="s5">
+        <h1>YESSS! Aku bahagia banget 😍</h1>
+        <p>Terima kasih Lia, aku nggak bisa berhenti senyum karena kamu nerima aku. Aku janji nggak akan pernah anggap enteng kepercayaan ini.</p>
+        <p>Mulai sekarang, aku pengen kita jalan bareng, ketawa bareng, saling dukung waktu susah, dan rayain hal-hal kecil bareng. Aku pengen jadi orang pertama yang kamu cari buat cerita, dan orang terakhir yang kamu pikirin sebelum tidur. 💖</p>
+        <p>Semoga perjalanan kita penuh warna, penuh tawa, dan penuh cinta. Aku sayang kamu, Lia.</p>
+        <div class="btns"><button class="primary" onclick="go('s1')">Balik ke awal</button></div>
+      </section>
+
+      <section class="screen" id="s6">
+        <h1>🌼 Nggak apa-apa, Lia</h1>
+        <p>Aku tetap bersyukur udah bisa jujur sama kamu. Buat aku, kamu orang yang spesial, meskipun jawabannya kita temenan dulu.</p>
+        <p>Temenan sama kamu aja udah bikin hidup aku lebih indah. Aku tetap bakal dukung kamu, ada buat kamu, dan jaga hubungan ini sebaik mungkin.</p>
+        <p>Siapa tahu, suatu hari nanti kamu bakal lihat aku dengan cara yang berbeda. Sampai saat itu, aku janji tetap jadi teman terbaik buatmu. ✨</p>
+        <div class="btns"><button class="primary" onclick="go('s1')">Balik ke awal</button></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Navigasi antar screen
+    function go(id){
+      document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+    // Efek hati
+    const hearts = document.getElementById('hearts');
+    function addHeart(){
+      const el=document.createElement('span');
+      el.textContent = Math.random()>.5 ? '💖' : '💗';
+      el.style.setProperty('--x', Math.random()*100+'%');
+      el.style.setProperty('--dx', (Math.random()*80-40)+'px');
+      el.style.setProperty('--t', (8+Math.random()*8)+'s');
+      hearts.appendChild(el);
+      setTimeout(()=>el.remove(), 12000);
+    }
+    function celebrate(){for(let i=0;i<18;i++) addHeart();}
+    setInterval(()=>{ if(document.visibilityState==='visible') addHeart(); }, 1000);
+
+    // Auto cari gambar di repo
+    const possibleExt = ['jpg','jpeg','png','gif','webp'];
+    fetch('./')
+      .then(r=>r.text())
+      .then(txt=>{
+        for(const ext of possibleExt){
+          const regex = new RegExp('href="([^"]+\.'+ext+')"','i');
+          const match = txt.match(regex);
+          if(match){
+            document.body.style.backgroundImage = 'url('+match[1]+')';
+            break;
+          }
+        }
+      });
+  </script>
+</body>
+</html>
